@@ -1,0 +1,23 @@
+[build]
+  command = "npm install && npx vite build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  VITE_OPENWEATHER_API_KEY = "f4a84dce793432f2df171ece248115d9"
+  NODE_ENV = "production"
+
+[context.deploy-preview.environment]
+  VITE_OPENWEATHER_API_KEY = "f4a84dce793432f2df171ece248115d9"
+  NODE_ENV = "development"
+
+[context.branch-deploy.environment]
+  VITE_OPENWEATHER_API_KEY = "f4a84dce793432f2df171ece248115d9"
+  NODE_ENV = "development"
